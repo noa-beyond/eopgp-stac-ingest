@@ -1,0 +1,26 @@
+name: noastacingest
+services:
+  noastacingest:
+    image: noastacingest:latest
+    build:
+      context: .
+      secrets:
+        - STACDB_ADMIN_USERNAME
+        - STACDB_ADMIN_PASSWORD
+        - STACDB_DBNAME
+        - STACDB_URI
+    working_dir: /app    
+    volumes:
+      - ./config:/app/config
+      - /mnt/data/:/mnt/data/
+    command: python /app/noastacingest/cli.py --help
+
+secrets:
+  STACDB_ADMIN_USERNAME:
+    environment: STACDB_ADMIN_USERNAME
+  STACDB_ADMIN_PASSWORD:
+    environment: STACDB_ADMIN_PASSWORD
+  STACDB_DBNAME:
+    environment: STACDB_DBNAME
+  STACDB_URI:
+    environment: STACDB_URI
